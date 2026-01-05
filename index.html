@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>GIGACUDE | Minecraft сервер</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body { margin:0; font-family:Arial,sans-serif; background:#0f172a; color:#e5e7eb; transition:0.5s; }
+body.light { background:#f3f4f6; color:#111827; }
+header { background:linear-gradient(90deg,#22c55e,#16a34a); padding:40px; text-align:center; animation:fadeDown 1s; }
+section { padding:40px 20px; max-width:1100px; margin:auto; }
+h1,h2 { margin-top:0; }
+.card { background:#020617; border-radius:16px; padding:25px; margin-bottom:25px; box-shadow:0 10px 30px rgba(0,0,0,.4); opacity:0; transform:translateY(30px); transition:.6s ease; cursor:pointer; }
+.card.show { opacity:1; transform:translateY(0); }
+.card.light { background:#fff; color:#111827; box-shadow:0 10px 30px rgba(0,0,0,.1); }
+.btn { display:inline-block; padding:12px 20px; background:#22c55e; color:#020617; border-radius:12px; text-decoration:none; font-weight:bold; margin:10px 10px 0 0; transition:.3s; }
+.btn:hover { transform:scale(1.05); background:#16a34a; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:20px; }
+.shop-item { border:1px solid #22c55e; border-radius:12px; padding:15px; text-align:center; transition:.3s; display:flex; flex-direction:column; align-items:center; }
+.shop-item img { width:80px; height:80px; margin-bottom:10px; }
+.shop-item:hover { transform:translateY(-5px); box-shadow:0 0 20px #22c55e55; }
+.shop-item.top { border:2px solid gold; box-shadow:0 0 25px gold; }
+footer { background:#020617; text-align:center; padding:20px; color:#9ca3af; }
+footer.light { background:#e5e7eb; color:#111827; }
+@keyframes fadeUp { from{opacity:0; transform:translateY(40px);} to{opacity:1; transform:none;} }
+@keyframes fadeDown { from{opacity:0; transform:translateY(-40px);} to{opacity:1; transform:none;} }
+.modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); align-items:center; justify-content:center; z-index:999; }
+.modal-content { background:#020617; padding:30px; border-radius:16px; max-width:400px; width:90%; text-align:center; position:relative; }
+.modal-content h3 { margin-top:0; }
+.close { position:absolute; top:10px; right:15px; font-size:24px; cursor:pointer; color:#e5e7eb; }
+.theme-toggle { position:fixed; top:20px; right:20px; cursor:pointer; background:#22c55e; padding:10px 15px; border-radius:12px; color:#020617; font-weight:bold; z-index:1000; }
+</style>
+</head>
+<body>
+<div class="theme-toggle" id="toggleTheme">Сменить тему</div>
+<header>
+<h1>GIGACUDE</h1>
+<p>Гриф | PvP | Донат</p>
+</header>
+<section>
+<div class="card"><h2>Описание сервера</h2><p>GIGACUDE — современный Minecraft сервер с PvP, грифом и честным донатом. Стабильная работа и активное сообщество.</p></div>
+<div class="card"><h2>IP сервера</h2><p><b id="ipText">start.gigacube.host</b> <button onclick="copyIP()">Скопировать</button></p></div>
+<div class="card"><h2>Онлайн сервера</h2><p id="status">Загрузка...</p></div>
+<div class="card">
+<h2>Донат, Кейсы, Разбан/Размут</h2>
+<div class="grid" id="donates">
+<!-- Привилегии -->
+<div class="shop-item top" data-name="DRAGON" data-description="Привилегия DRAGON" data-price="30"><img src="https://i.imgur.com/8G7T5UQ.png" alt="DRAGON">DRAGON</div>
+<div class="shop-item top" data-name="DRACULA" data-description="Привилегия DRACULA" data-price="305"><img src="https://i.imgur.com/0l6kZ4Z.png" alt="DRACULA">DRACULA</div>
+<div class="shop-item" data-name="BUNNY" data-description="Привилегия BUNNY" data-price="135"><img src="https://i.imgur.com/YZdRrgC.png" alt="BUNNY">BUNNY</div>
+<div class="shop-item" data-name="TIGER" data-description="Привилегия TIGER" data-price="220"><img src="https://i.imgur.com/fcA5hFJ.png" alt="TIGER">TIGER</div>
+<div class="shop-item" data-name="RABBIT" data-description="Привилегия RABBIT" data-price="390"><img src="https://i.imgur.com/9zGQkR1.png" alt="RABBIT">RABBIT</div>
+<div class="shop-item top" data-name="HYDRA" data-description="Привилегия HYDRA" data-price="475"><img src="https://i.imgur.com/w6kzN3K.png" alt="HYDRA">HYDRA</div>
+<div class="shop-item" data-name="DHELPER" data-description="Привилегия DHELPER" data-price="560"><img src="https://i.imgur.com/n9UclSP.png" alt="DHELPER">DHELPER</div>
+<div class="shop-item" data-name="COBRA" data-description="Привилегия COBRA" data-price="645"><img src="https://i.imgur.com/YFkaZC7.png" alt="COBRA">COBRA</div>
+<div class="shop-item" data-name="RAIN" data-description="Привилегия RAIN" data-price="700"><img src="https://i.imgur.com/rx4Xe5r.png" alt="RAIN">RAIN</div>
+<div class="shop-item" data-name="SOLAR" data-description="Привилегия SOLAR" data-price="750"><img src="https://i.imgur.com/9LUe6ON.png" alt="SOLAR">SOLAR</div>
+<div class="shop-item" data-name="SACURA" data-description="Привилегия SACURA" data-price="750"><img src="https://i.imgur.com/VcXW6Ai.png" alt="SACURA">SACURA</div>
+<div class="shop-item" data-name="LIME" data-description="Привилегия LIME" data-price="810"><img src="https://i.imgur.com/3jPfGBp.png" alt="LIME">LIME</div>
+<!-- Кейсы -->
+<div class="shop-item" data-name="СУПЕР КЕЙС ×1" data-description="СУПЕР КЕЙС 1" data-price="118"><img src="https://i.imgur.com/U7lkgRo.png" alt="СУПЕР КЕЙС 1">СУПЕР КЕЙС ×1</div>
+<div class="shop-item" data-name="СУПЕР КЕЙС ×3" data-description="СУПЕР КЕЙС 3" data-price="194"><img src="https://i.imgur.com/U7lkgRo.png" alt="СУПЕР КЕЙС 3">СУПЕР КЕЙС ×3</div>
+<div class="shop-item" data-name="СУПЕР КЕЙС ×5" data-description="СУПЕР КЕЙС 5" data-price="300"><img src="https://i.imgur.com/U7lkgRo.png" alt="СУПЕР КЕЙС 5">СУПЕР КЕЙС ×5</div>
+<!-- Разбан/Размут -->
+<div class="shop-item" data-name="Разбан" data-description="Разбан игрока" data-price="50"><img src="https://i.imgur.com/vxOWuKq.png" alt="Разбан">Разбан</div>
+<div class="shop-item" data-name="Разбан по IP" data-description="Разбан по IP" data-price="100"><img src="https://i.imgur.com/vxOWuKq.png" alt="Разбан по IP">Разбан по IP</div>
+<div class="shop-item" data-name="Размут" data-description="Размут игрока" data-price="60"><img src="https://i.imgur.com/MH2Mvyp.png" alt="Размут">Размут</div>
+</div>
+</div>
+<div class="card">
+<h2>Соцсети</h2>
+<a class="btn" href="https://t.me/FunWorld_officiated" target="_blank">Telegram</a>
+</div>
+</section>
+<footer>© 2026 GIGACUDE</footer>
+<div class="modal" id="modal">
+<div class="modal-content">
+<span class="close" id="close">&times;</span>
+<h3 id="modal-name">Название</h3>
+<p id="modal-desc">Описание</p>
+<p id="modal-price">Цена: будет добавлена</p>
+<a class="btn" href="#">Купить</a>
+</div>
+</div>
+<script>
+fetch('https://api.mcsrvstat.us/2/start.gigacube.host')
+.then(r=>r.json())
+.then(d=>{ document.getElementById('status').innerHTML = d.online ? `🟢 Онлайн: ${d.players.online} / ${d.players.max}` : '🔴 Сервер OFF'; });
+const cards = document.querySelectorAll('.card');
+function showCards(){ const trigger = window.innerHeight * 0.85; cards.forEach(c=>{ const top = c.getBoundingClientRect().top; if(top < trigger){ c.classList.add('show'); } }); }
+window.addEventListener('scroll', showCards);
+window.addEventListener('load', showCards);
+const modal = document.getElementById('modal');
+const close = document.getElementById('close');
+const modalName = document.getElementById('modal-name');
+const modalDesc = document.getElementById('modal-desc');
+const modalPrice = document.getElementById('modal-price');
+document.querySelectorAll('.shop-item').forEach(item=>{
+item.addEventListener('click', ()=>{
+modal.style.display = 'flex';
+modalName.textContent = item.dataset.name;
+modalDesc.textContent = item.dataset.description;
+modalPrice.textContent = `Цена: ${item.dataset.price} ₽`;
+});
+});
+close.addEventListener('click', ()=>{ modal.style.display='none'; });
+window.addEventListener('click', e=>{ if(e.target==modal) modal.style.display='none'; });
+function copyIP(){ const ip = document.getElementById('ipText').textContent; navigator.clipboard.writeText(ip); alert('IP скопирован: '+ip); }
+const toggleTheme = document.getElementById('toggleTheme');
+toggleTheme.addEventListener('click', ()=>{
+document.body.classList.toggle('light');
+document.querySelectorAll('.card').forEach(c=>c.classList.toggle('light'));
+document.querySelector('footer').classList.toggle('light');
+});
+</script>
+</body>
+</html>
